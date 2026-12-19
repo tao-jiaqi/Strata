@@ -11,7 +11,7 @@ jobs:
       - name: Install CUDA 13.0
         uses: Jimver/cuda-toolkit@v0.2.21
         with:
-          cuda: '13.0.2'
+          cuda: '12.8.0'
           method: network
       - name: Configure
         shell: cmd
