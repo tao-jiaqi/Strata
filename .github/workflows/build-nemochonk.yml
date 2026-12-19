@@ -1,0 +1,35 @@
+name: build-nemochonk-windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/nemochonk-nano-95b
+      - name: Install CUDA 13.0
+        uses: Jimver/cuda-toolkit@v0.2.21
+        with:
+          cuda: '13.0.2'
+          method: network
+          sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev"]'
+      - name: Configure
+        shell: cmd
+        run: cmake -S engine/src/nemochonk -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=120
+      - name: Build
+        shell: cmd
+        run: cmake --build build --target strata-nemochonk -j 4
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build/strata-nemochonk.exe dist/
+          Get-ChildItem "$env:CUDA_PATH/bin" -Filter "cudart64*.dll" | Copy-Item -Destination dist/
+          Get-ChildItem "$env:CUDA_PATH/bin" -Filter "cublas64*.dll" | Copy-Item -Destination dist/
+          Get-ChildItem "$env:CUDA_PATH/bin" -Filter "cublasLt64*.dll" | Copy-Item -Destination dist/
+          Get-ChildItem dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: strata-nemochonk-windows-x64
+          path: dist/
