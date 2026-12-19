@@ -13,7 +13,6 @@ jobs:
         with:
           cuda: '13.0.2'
           method: network
-          sub-packages: '["nvcc", "cudart", "cublas", "cublas_dev"]'
       - name: Configure
         shell: cmd
         run: cmake -S engine/src/nemochonk -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=120
