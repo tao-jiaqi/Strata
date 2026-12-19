@@ -13,6 +13,7 @@ jobs:
         with:
           cuda: '12.8.0'
           method: network
+        - uses: ilammy/msvc-dev-cmd@v1
       - name: Configure
         shell: cmd
         run: cmake -S engine/src/nemochonk -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=120
