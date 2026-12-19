@@ -1,5 +1,5 @@
 name: build-nemochonk-windows
-on:
+"on":
   workflow_dispatch:
 jobs:
   build:
@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feat/nemochonk-nano-95b
+          ref: 'feat/nemochonk-nano-95b'
       - name: Install CUDA 13.0
         uses: Jimver/cuda-toolkit@v0.2.21
         with:
